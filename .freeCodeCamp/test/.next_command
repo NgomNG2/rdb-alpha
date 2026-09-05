@@ -1,0 +1,13 @@
+psql --username=freecodecamp --dbname=postgres -c "CREATE DATABASE worldcup;"
+__vsc_prompt_cmd_original
+psql --username=freecodecamp --dbname=worldcup -c " CREATE TABLE teams( team_id SERIAL PRIMARY KEY, name VARCHAR(50) UNIQUE NOT NULL ); CREATE TABLE games( game_id SERIAL PRIMARY KEY, year INT NOT NULL, round VARCHAR(50) NOT NULL, winner_id INT NOT NULL REFERENCES teams(team_id), opponent_id INT NOT NULL REFERENCES teams(team_id), winner_goals INT NOT NULL, opponent_goals INT NOT NULL ); "
+__vsc_prompt_cmd_original
+__vsc_prompt_cmd_original
+psql --username=freecodecamp --dbname=postgres -c "DROP DATABASE worldcup;"
+psql --username=freecodecamp --dbname=postgres -c "CREATE DATABASE worldcup;"
+__vsc_prompt_cmd_original
+psql --username=freecodecamp --dbname=worldcup -c " CREATE TABLE teams( team_id SERIAL PRIMARY KEY, name VARCHAR(50) UNIQUE NOT NULL ); CREATE TABLE games( game_id SERIAL PRIMARY KEY, year INT NOT NULL, round VARCHAR(50) NOT NULL, winner_id INT NOT NULL REFERENCES teams(team_id), opponent_id INT NOT NULL REFERENCES teams(team_id), winner_goals INT NOT NULL, opponent_goals INT NOT NULL ); "
+chmod +x insert_data.sh queries.sh
+./insert_data.sh
+./queries.sh
+./queries.sh
